@@ -1,0 +1,27 @@
+This is just a rough code incase I can't imagine it in python
+CLASS Subject 
+    // Class attributes 
+    PRIVATE BodyMass : REAL 
+    PRIVATE Hydration : REAL 
+    PRIVATE AirTemperature : REAL 
+    PRIVATE WindSpeed : REAL 
+    PRIVATE CoreTemperature : REAL 
+    PRIVATE MetabolicHeat : REAL 
+    PRIVATE Humidty : REAL 
+    PRIVATE Exposure : INTEGER 
+    // CONSTRUCTOR 
+    PUBLIC PROCEDURE NEW(BodyMass:REAL,Hydration:REAL,AirTemperature:REAL,WindSpeed:REAL,
+    CoreTemperature:REAL,MetabolicHeat:REAL,Humidity:REAL,Exposure:INTEGER) 
+        BodyMass <- BodyMass 
+        AirTemperature <- AirTemperature 
+        WindSpeed <- WindSpeed 
+        CoreTemperature <- CoreTemperature 
+        MetabolicHeat <- MetabolicHeat 
+        Humidity <- Humidity 
+        Exposure <- Exposure 
+    // Getting all details 
+    PUBLIC FUNCTION GetAttempts() RETURNS STRING 
+        // This returns all the details 
+        RETURN " Body Mass: " , BodyMass , "\n Hydration: ", Hydration, "\n Air Temperature: ", AirTemperature, 
+        "\n Wind Speed:", WindSpeed, "\n Core Temperature: ", CoreTemperature, "\n Metabolic Heat: " ,
+         MetabolicHeat, "\n Humidity: ", Humidity, "\n Exposure: ", Exposure  

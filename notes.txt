@@ -1,0 +1,121 @@
+PROJECT HELIOS: NOTES SO FAR 
+
+1. Overall design 
+
+Pseudocode only, four modules: Environmental Analysis, Thermal Simulation, Biological Risk Assessment, Emergency Protocol. 
+
+The hypothetical subject is a class. The brief doesn't require classes (its table lists variables, constants, functions, arrays and so on), so this is an extra I chose. 
+
+Subject fields: body mass (72 kg), core temperature (37.0 °C), hydration (100%), metabolic heat M (450 W). 
+
+Constants go in one block at the top, above the class. 
+
+2. Constants (top of the program) 
+
+C = 3500 J/(kg·°C) 
+
+Sweat rate = 1.2 litres per hour 
+
+Evaporation fraction = 60% 
+
+Heat removed by evaporation = 2,400 kJ per litre 
+
+Total body water = 43 litres 
+
+Time step = 10 minutes, converted to 600 seconds (10 × 60) 
+
+Note: the brief gives the 10 minutes; the 60 seconds per minute is general knowledge. 
+
+3. WBGT (Module 1) 
+
+Formula: 0.7 × wet-bulb + 0.2 × globe + 0.1 × air. The three weights multiply each value before adding, it is not a plain sum. 
+
+Given values: wet-bulb 29, globe 43, air 39 (all °C). I'm working out the answer myself. 
+
+One standalone function calculates the number. 
+
+A second function classifies it, using IF / ELSE IF (or a case statement with range conditions). Check the highest band first. Bands: below 26 Low, 26 to 27.9 Moderate, 28 to 29.9 High, 30 and above Extreme. 
+
+There is only one classification for this scenario, because the three inputs are fixed. It matters when other inputs are tested. 
+
+4. Net heat (Q net) 
+
+Formula: Q net = M − W + Q env − Q evap, all in watts. Positive means heat is building up. 
+
+M comes from the subject class. 
+
+W (external mechanical work) is not wind speed. The brief gives no value, so it defaults to zero, with an option to supply one. Document this as an assumption. 
+
+Q env and Q evap are arguments, because other functions calculate them. 
+
+Careful: capital M here is metabolic heat. The lowercase m in the temperature formula is body mass. Use different variable names. 
+
+5. Core temperature change 
+
+Formula: temp change = (Q net × time step) / (body mass × C). 
+
+Capital delta T (the answer) is different from lowercase delta t (the time step, 600 seconds). Give them different names in the pseudocode. 
+
+Bracket the bottom as one chunk: body mass times C. 
+
+Time step is a constant, passed into the function as an argument. 
+
+Each loop: new core temperature = old core temperature + temp change. 
+
+Units check: watts × seconds = joules; joules over (joules per degree) = degrees. 
+
+6. Hydration and sweating 
+
+Sweat feeds two things:  
+
+Cooling: sweat rate × 60% evaporating × 2,400 kJ per litre gives Q evap. Convert kJ to J and per hour to per second to get watts. 
+
+Water loss: all the sweat leaves the body, not just the evaporated part. Divide the litres lost per step by the 43 litres of body water, then subtract that percentage from hydration. 
+
+The sweat rate is per hour but the step is 10 minutes, so scale it down. 
+
+Starting hydration (100%) belongs in the class, not the constants. 
+
+The sweat rate is constant only until the subject is severely dehydrated, so the code needs a check for that. 
+
+The brief also mentions water consumption, which matters for Experiment C. 
+
+7. The part left to me 
+
+No formula is given for environmental heat gain (Q env) or a humidity-dependent evaporation efficiency. 
+
+I design both, with documented assumptions and reasonable coefficients, then run a sensitivity analysis changing one variable at a time. 
+
+8. Module 2: the loop 
+
+120 minutes in 10-minute steps means 12 passes. 
+
+Use a WHILE loop. Condition: time under 120 AND core temperature at or below 39 AND hydration at or above 90. If any check fails, the loop stops by itself. 
+
+Each pass: calculate metabolic heat, Q env, Q evap, Q net, update core temperature, update hydration, and store the new temperature in the array (step number as the position). 
+
+Updating means changing the subject's fields in the class. 
+
+9. Ending and reporting 
+
+Save the elapsed time in a variable during the run, because it's needed for the warning. 
+
+After the loop, check why it stopped: clock reached 120 means the subject survived; otherwise Module 4's emergency warning and elapsed time. 
+
+Write the report to a text file once, after the loop, using the report format in the brief. An optional second file can log every 10-minute reading. 
+
+10. Still to do 
+
+Work out the WBGT number by hand. 
+
+Design Q env and the humidity-based evaporation efficiency. 
+
+Module 3 classification thresholds (core temperature and hydration tables). 
+
+Validation of impossible inputs. 
+
+Experiments A (humidity 85%), B (450 W to 650 W), C (500 ml water every 30 minutes). 
+
+Variables and constants list, formulas and assumptions, final report. 
+
+A flag on item 6: your total-body-water figure and the unit conversions are where mistakes are most likely, so double-check them on paper before you code anything. 
