@@ -1,10 +1,11 @@
 class subject():
     #constructor
-    def __init__(self,bodyMass,hydration,airTemperature,windSpeed,metabolicHeat,humidty,exposure):
+    def __init__(self,bodyMass,hydration,airTemperature,windSpeed,coreTemperature,metabolicHeat,humidty,exposure):
         self.bodymass = bodyMass
         self.hydration = hydration
         self.airTemperature = airTemperature
         self.windSpeed = windSpeed
+        self.coreTemp = coreTemperature
         self.metabolicHeat = metabolicHeat
         self.humidity = humidty
         self.exposure = exposure
